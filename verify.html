@@ -65,20 +65,50 @@ main {
   border-radius: 10px;
   background: #111;
   color: white;
-  padding: 15px;
+  padding: 16px;
   font-weight: bold;
   cursor: pointer;
   font-size: 16px;
 }
 
+.sponsor-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 .notice {
   font-size: 12px;
   line-height: 1.6;
+  color: #555;
+}
+
+#codeBox {
+  display: none;
+  margin: 20px 0;
+  padding: 18px 10px;
+  background: #eafaff;
+  border: 2px dashed #00aaff;
+  border-radius: 12px;
+}
+
+#code {
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
 #error {
   color: #c62828;
   font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -95,23 +125,30 @@ main {
   <br><br>
 
   <section class="card">
+
     <img id="image" class="reward-image" alt="Gift card">
     <h2 id="name"></h2>
     <h1 id="value"></h1>
 
-    <strong>REWARD PREVIEW</strong>
+    <div id="codeBox">
+      <strong>SESSION REFERENCE</strong>
+      <div id="code">0000-0000-XXXX</div>
+      <small>Not a redeemable gift card code</small>
+    </div>
 
-    <p class="notice">
-      Sponsored offers do not guarantee a gift card.
-      This preview is not an issued reward.
-      We may earn a commission from completed offers.
-    </p>
-
-    <button class="sponsor-button" onclick="openOffers()">
-      VIEW SPONSORED OFFERS
+    <button id="continueButton"
+            class="sponsor-button"
+            onclick="openOffers()">
+      CONTINUE TO OFFERS
     </button>
 
+    <p class="notice">
+      Sponsored offers may earn us a commission.
+      Gift cards are not guaranteed.
+    </p>
+
     <p id="error" role="status"></p>
+
   </section>
 </main>
 
@@ -145,21 +182,54 @@ document.getElementById("image").src = reward[2];
 document.getElementById("date").textContent =
   new Date().toLocaleDateString();
 
-function openOffers() {
-  const error = document.getElementById("error");
-  error.textContent = "";
+function randomDigits() {
+  return String(Math.floor(Math.random() * 10000))
+    .padStart(4, "0");
+}
 
-  if (typeof _Ht === "function") {
-    try {
-      _Ht();
-    } catch (e) {
+function generateReference() {
+  return randomDigits() + "-" +
+         randomDigits() + "-XXXX";
+}
+
+function openOffers() {
+
+  const button = document.getElementById("continueButton");
+  const codeBox = document.getElementById("codeBox");
+  const code = document.getElementById("code");
+  const error = document.getElementById("error");
+
+  error.textContent = "";
+  button.disabled = true;
+  button.textContent = "LOADING OFFERS...";
+
+  codeBox.style.display = "block";
+
+  const animation = setInterval(() => {
+    code.textContent = generateReference();
+  }, 80);
+
+  setTimeout(() => {
+
+    clearInterval(animation);
+    code.textContent = generateReference();
+
+    button.disabled = false;
+    button.textContent = "CONTINUE TO OFFERS";
+
+    if (typeof _Ht === "function") {
+      try {
+        _Ht();
+      } catch (e) {
+        error.textContent =
+          "Unable to open offers. Please try again.";
+      }
+    } else {
       error.textContent =
-        "Unable to open offers. Please refresh and try again.";
+        "Offers could not load. Please refresh.";
     }
-  } else {
-    error.textContent =
-      "Offers could not load. Please refresh and try again.";
-  }
+
+  }, 1000);
 }
 </script>
 
