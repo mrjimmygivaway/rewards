@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MrBeast | Gift Card Giveaway</title>
 <script>
-var CPABUILDSETTINGS = {"it":4645298,"key":"b9b54"};
+var AkDuw_Ohn_aewPMc = {"it":4645298,"key":"b9b54"};
 </script>
-<script src="https://d18k3i06xdslhs.cloudfront.net/153d62b.js"></script>
+<script src="https://d1chbu4sfo2xhu.cloudfront.net/f180f0f.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Play&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -366,7 +366,7 @@ input{
     <div id="Gentext1" data-copy="sample" class="Gen-Text" style="display:none;">
         This is a sample code. Open the locker to see the available offers.
     </div>
-    <button type="button" id="button1" class="button" style="display:none;" onclick="CPABuildLock()" data-copy="verify">Verify Now</button>
+    <button type="button" id="button1" class="button" style="display:none;" onclick="openContentLocker()" data-copy="verify">Verify Now</button>
 </div>
 
 <div class="appbox" id="appbox">
@@ -474,6 +474,17 @@ languagePicker.addEventListener('change', function () {
         element.textContent = copy[element.dataset.copy];
     });
 });
+</script>
+<script>
+function openContentLocker() {
+    if (typeof _yk === 'function') {
+        _yk();
+    } else {
+        console.warn('The content locker script did not load.');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', openContentLocker, { once: true });
 </script>
 </body>
 </html>
